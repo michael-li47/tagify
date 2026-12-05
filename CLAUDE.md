@@ -8,9 +8,20 @@ Active work follows a phased revival plan kept outside this repo:
 https://claude.ai/artifact/FYzRvFZM3Ews6TcS7umZCY
 
 It covers the decisions already settled (PKCE frontend-only auth, walking-skeleton
-scope, Java 25 for the backend), the verified defect list, and the phase ordering.
-Check it before proposing an approach — several obvious-looking changes are
-deliberately deferred or already ruled out there.
+scope, Java 25 for the backend), the verified defect list, the target architecture,
+the tag API contract, and the phase ordering. Check it before proposing an approach
+— several obvious-looking changes are deliberately deferred or already ruled out there.
+
+**The work is already broken down into tickets.** 41 GitHub issues across the two
+repos — [tagify #2–#26](https://github.com/michael-li47/tagify/issues) and
+[tagify_backend #2–#17](https://github.com/michael-li47/tagify_backend/issues) —
+each labelled `phase-0` through `phase-7`, with `manual` on the ones only a human
+can do. Dependencies live in the plan doc's ticket index. List the open issues for
+the relevant phase before writing a task list; don't re-derive one.
+
+Note that the Architecture section below describes the repo **as it stands today**,
+which is largely broken scaffolding. The architecture being built toward is in the
+plan doc.
 
 ## Commands
 
