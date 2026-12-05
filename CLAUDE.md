@@ -4,13 +4,34 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Current plan — read this first
 
-Active work follows a phased revival plan kept outside this repo:
-https://claude.ai/artifact/FYzRvFZM3Ews6TcS7umZCY
+Design docs and implementation plans live in `docs/superpowers/`, which is
+**gitignored**: they carry library statistics and playlist names, and these repos
+are public. They are local-only, so reference them by absolute path — a `git
+worktree` checkout will not contain them.
 
-It covers the decisions already settled (PKCE frontend-only auth, walking-skeleton
-scope, Java 25 for the backend), the verified defect list, and the phase ordering.
-Check it before proposing an approach — several obvious-looking changes are
-deliberately deferred or already ruled out there.
+- `docs/superpowers/specs/2026-12-05-mood-tagging-mvp-design.md` — the approved
+  design. Target architecture, the tag API contract, the physical schema, and
+  the Spotify constraints that were measured rather than assumed.
+- `docs/superpowers/plans/2026-12-05-mood-tagging-mvp.md` — 15 implementation
+  tasks derived from it.
+- `docs/superpowers/specs/revival-plan.md` — the original phased revival plan.
+  **Phases 4–6 are superseded** by the design doc above.
+
+Check them before proposing an approach — several obvious-looking changes are
+deliberately deferred or already ruled out, and several Spotify endpoints that
+look available are dead for this app.
+
+**The work is already broken down into tickets.** Issues across the two repos —
+[tagify](https://github.com/michael-li47/tagify/issues) and
+[tagify_backend](https://github.com/michael-li47/tagify_backend/issues) —
+labelled `phase-0` through `phase-7`, with `manual` on the ones only a human can
+do. Tickets titled `Plan Task N` map to the implementation plan. Each issue
+carries its own detail, so it is workable without the local docs. List the open
+issues for the relevant phase before writing a task list; don't re-derive one.
+
+Note that the Architecture section below describes the repo **as it stands
+today**, which is largely broken scaffolding. The architecture being built
+toward is in the design doc.
 
 ## Commands
 
