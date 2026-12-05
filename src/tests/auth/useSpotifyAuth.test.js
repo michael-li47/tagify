@@ -256,6 +256,31 @@ describe('logout', () => {
     expect(sessionStorage.getItem('unrelated')).toBe('keep-me');
     expect(result.current.isAuthenticated).toBe(false);
   });
+
+  it('is not undone by a refresh that resolves after it', async () => {
+    storeSession({ token: 'old', refresh: 'r1', expiresAt: Date.now() - 1000 });
+    let resolveRefresh;
+    axios.post.mockReturnValue(
+      new Promise((resolve) => {
+        resolveRefresh = resolve;
+      })
+    );
+    const hook = renderHook(() => useSpotifyAuth(), { wrapper });
+    await waitFor(() => expect(axios.post).toHaveBeenCalledTimes(1));
+
+    act(() => {
+      hook.result.current.logout();
+    });
+    await act(async () => {
+      resolveRefresh({
+        data: { access_token: 'new', refresh_token: 'r2', expires_in: 3600 },
+      });
+    });
+    await waitFor(() => expect(hook.result.current.loading).toBe(false));
+
+    AUTH_KEYS.forEach((key) => expect(sessionStorage.getItem(key)).toBeNull());
+    expect(hook.result.current.isAuthenticated).toBe(false);
+  });
 });
 
 describe('login', () => {

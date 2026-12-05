@@ -93,17 +93,32 @@ function clearTokenKeys() {
 // share one request instead.
 let inFlightRefresh = null;
 
+// Bumped by logout. A refresh that started under an older generation was
+// cancelled: it must not write tokens back into the storage logout just
+// cleared, so it resolves to null instead of storing.
+let refreshGeneration = 0;
+
+function cancelInFlightRefresh() {
+  refreshGeneration += 1;
+  inFlightRefresh = null;
+}
+
 function requestRefresh(refreshToken) {
   if (!inFlightRefresh) {
-    inFlightRefresh = postToken({
+    const generation = refreshGeneration;
+    const request = postToken({
       grant_type: 'refresh_token',
       refresh_token: refreshToken,
       client_id: CLIENT_ID,
     })
-      .then((response) => storeTokens(response.data))
+      .then((response) =>
+        generation === refreshGeneration ? storeTokens(response.data) : null
+      )
       .finally(() => {
-        inFlightRefresh = null;
+        // Only clear our own entry: after a logout a newer refresh may own it.
+        if (inFlightRefresh === request) inFlightRefresh = null;
       });
+    inFlightRefresh = request;
   }
   return inFlightRefresh;
 }
@@ -180,6 +195,7 @@ export function SpotifyAuthProvider({ children }) {
   }, []);
 
   const logout = useCallback(() => {
+    cancelInFlightRefresh();
     clearAuthKeys();
     setToken(null);
     setError(null);
