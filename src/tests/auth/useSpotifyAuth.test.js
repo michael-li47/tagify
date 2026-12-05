@@ -134,6 +134,19 @@ describe('restoring a session on mount', () => {
     expect(result.current.isAuthenticated).toBe(false);
     expect(result.current.error).toBe('Refresh token revoked');
   });
+
+  it('clears the dead token keys when the refresh fails', async () => {
+    storeSession({ token: 'old', refresh: 'r1', expiresAt: Date.now() - 1000 });
+    axios.post.mockRejectedValue({
+      response: { data: { error_description: 'Refresh token revoked' } },
+    });
+
+    await renderSettled();
+
+    expect(sessionStorage.getItem('tagify.access_token')).toBeNull();
+    expect(sessionStorage.getItem('tagify.refresh_token')).toBeNull();
+    expect(sessionStorage.getItem('tagify.expires_at')).toBeNull();
+  });
 });
 
 describe('handleCallback', () => {

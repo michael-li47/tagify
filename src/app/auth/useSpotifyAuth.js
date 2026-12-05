@@ -135,6 +135,10 @@ export function SpotifyAuthProvider({ children }) {
           clearTokenKeys();
         }
       } catch (err) {
+        // A failed refresh means the stored tokens are dead too. Clear them for
+        // the same reason as above, and regardless of `cancelled`: storage is
+        // global, not component state.
+        clearTokenKeys();
         if (!cancelled) {
           setToken(null);
           setError(errorMessage(err));
