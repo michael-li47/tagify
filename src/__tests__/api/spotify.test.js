@@ -2,8 +2,8 @@ import spotify, {
   attachBearer,
   createRetryOn429,
   DEFAULT_RETRY_AFTER_SECONDS,
-} from './spotify';
-import { ACCESS_TOKEN_KEY } from '../auth/useSpotifyAuth';
+} from '../../app/api/spotify';
+import { ACCESS_TOKEN_KEY } from '../../app/auth/useSpotifyAuth';
 
 const error429 = (retryAfter, extra = {}) => ({
   config: { url: '/me', ...extra },

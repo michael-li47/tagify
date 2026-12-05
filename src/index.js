@@ -2,11 +2,11 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import './index.css';
 import { createBrowserRouter, RouterProvider } from 'react-router-dom';
-import App from './App';
-import CallbackPage from './pages/CallbackPage';
-import NotFoundPage from './pages/NotFoundPage';
-import { SpotifyAuthProvider } from './auth/useSpotifyAuth';
-import reportWebVitals from './reportWebVitals';
+import App from './app/App';
+import CallbackPage from './app/pages/CallbackPage';
+import NotFoundPage from './app/pages/NotFoundPage';
+import { SpotifyAuthProvider } from './app/auth/useSpotifyAuth';
+import reportWebVitals from './app/reportWebVitals';
 
 const router = createBrowserRouter([
   { path: '/', element: <App /> },

@@ -40,7 +40,7 @@ const ALL_KEYS = [
 // of those waiting to be used, and wiping them there breaks every login.
 const TOKEN_KEYS = [KEY_ACCESS_TOKEN, KEY_REFRESH_TOKEN, KEY_EXPIRES_AT];
 
-// Exported for the Bearer interceptor in src/api/spotify.js (#15). That module
+// Exported for the Bearer interceptor in src/app/api/spotify.js (#15). That
 // is not a React component, so it reads the token from storage rather than from
 // context - which is safe only because a dead session clears these keys above.
 export const ACCESS_TOKEN_KEY = KEY_ACCESS_TOKEN;

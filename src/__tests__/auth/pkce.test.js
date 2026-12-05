@@ -1,4 +1,4 @@
-import { generateCodeVerifier, generateCodeChallenge } from './pkce';
+import { generateCodeVerifier, generateCodeChallenge } from '../../app/auth/pkce';
 
 // The jsdom bundled with jest 27 (pinned by react-scripts 5.0.1) provides
 // neither crypto.getRandomValues nor crypto.subtle. Expose Node's WebCrypto.

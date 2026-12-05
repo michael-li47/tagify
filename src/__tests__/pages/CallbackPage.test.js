@@ -1,10 +1,10 @@
 import React from 'react';
 import { render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
-import CallbackPage from './CallbackPage';
-import { useSpotifyAuth } from '../auth/useSpotifyAuth';
+import CallbackPage from '../../app/pages/CallbackPage';
+import { useSpotifyAuth } from '../../app/auth/useSpotifyAuth';
 
-jest.mock('../auth/useSpotifyAuth');
+jest.mock('../../app/auth/useSpotifyAuth');
 
 const mockNavigate = jest.fn();
 jest.mock('react-router-dom', () => ({

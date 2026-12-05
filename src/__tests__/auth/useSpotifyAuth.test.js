@@ -1,7 +1,7 @@
 import React from 'react';
 import axios from 'axios';
 import { renderHook, waitFor, act } from '@testing-library/react';
-import { SpotifyAuthProvider, useSpotifyAuth } from './useSpotifyAuth';
+import { SpotifyAuthProvider, useSpotifyAuth } from '../../app/auth/useSpotifyAuth';
 
 jest.mock('axios');
 

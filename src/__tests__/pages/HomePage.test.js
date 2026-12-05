@@ -1,9 +1,9 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
-import HomePage from './HomePage';
-import spotify from '../api/spotify';
+import HomePage from '../../app/pages/HomePage';
+import spotify from '../../app/api/spotify';
 
-jest.mock('../api/spotify');
+jest.mock('../../app/api/spotify');
 
 const profile = { id: 'user1', display_name: 'Ada Lovelace' };
 

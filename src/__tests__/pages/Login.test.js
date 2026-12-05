@@ -1,8 +1,8 @@
 import { render, screen, fireEvent } from '@testing-library/react';
-import Login from './Login';
-import { useSpotifyAuth } from '../auth/useSpotifyAuth';
+import Login from '../../app/pages/Login';
+import { useSpotifyAuth } from '../../app/auth/useSpotifyAuth';
 
-jest.mock('../auth/useSpotifyAuth');
+jest.mock('../../app/auth/useSpotifyAuth');
 
 describe('Login', () => {
   let login;
