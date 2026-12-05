@@ -19,7 +19,7 @@ This plan starts where the revival plan's Phases 0–3 end. Do not begin until:
 - `@testing-library/jest-dom` is installed — **the frontend suite has never run without it** (FE #6).
 - Vite migration done, env vars renamed to `VITE_*` (FE #18).
 - Backend on Java 25 / Spring Boot 4.x with `./mvnw clean verify` green, and `SpotifyPrincipalFilter` resolving the principal (BE #7, #11, #12).
-- **FE #9 amended before it is worked:** the scope string in `SpotifyConstants.js:6` drops `user-library-modify` and gains `playlist-modify-private`. No task in this plan owns that edit, and getting it wrong means either an unnecessary write grant on the user's library or a 403 at playlist creation.
+- **FE #9 amended before it is worked:** the scope string in `SpotifyConstants.js:6` drops `user-library-modify`, which grants write access to the user's saved songs and has no consumer. `playlist-modify-private` is *not* added here — FE #24 adds it immediately before Task 14, which is the first code that writes anything. No task in this plan owns either edit.
 
 ## Global Constraints
 
