@@ -15,6 +15,10 @@ export function attachBearer(config) {
   if (token) {
     config.headers = config.headers || {};
     config.headers.Authorization = `Bearer ${token}`;
+  } else if (config.headers) {
+    // A retried config still carries the previous attempt's header; with no
+    // token left in storage it must not be sent again.
+    delete config.headers.Authorization;
   }
   return config;
 }

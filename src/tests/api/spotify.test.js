@@ -26,6 +26,11 @@ describe('attachBearer', () => {
     const config = attachBearer({ headers: {} });
     expect(Object.keys(config.headers)).not.toContain('Authorization');
   });
+
+  it('removes a stale Authorization header when there is no token', () => {
+    const config = attachBearer({ headers: { Authorization: 'Bearer old' } });
+    expect(Object.keys(config.headers)).not.toContain('Authorization');
+  });
 });
 
 // jest 27 has no advanceTimersByTimeAsync: advance, then let microtasks settle.
