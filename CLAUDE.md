@@ -2,6 +2,16 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+## Current plan — read this first
+
+Active work follows a phased revival plan kept outside this repo:
+https://claude.ai/artifact/FYzRvFZM3Ews6TcS7umZCY
+
+It covers the decisions already settled (PKCE frontend-only auth, walking-skeleton
+scope, Java 25 for the backend), the verified defect list, and the phase ordering.
+Check it before proposing an approach — several obvious-looking changes are
+deliberately deferred or already ruled out there.
+
 ## Commands
 
 - `npm start` — run the dev server (http://localhost:3000)
@@ -22,5 +32,8 @@ Tagify is the frontend half of a Spotify playlist-tagging app. The backend lives
 
 ## Known issues to be aware of
 
-- `src/constants/SpotifyConstants.js` hardcodes a real Spotify `CLIENT_ID`/`CLIENT_SECRET` and is committed to git in this (public) repo. Treat this as a live secret-exposure issue, not a style nitpick — flag it rather than silently working around it.
-- The backend base URL in `src/api/posts.js` is hardcoded to `localhost:8080`, so local dev requires the `tagify_backend` repo running alongside this one.
+- The Spotify `CLIENT_SECRET` was removed from `src/constants/SpotifyConstants.js` (it was unused, and a secret must never ship to a browser). `CLIENT_ID` now comes from `REACT_APP_SPOTIFY_CLIENT_ID` via a gitignored `.env`; see `.env.example`. The old secret remains readable in git history by deliberate decision — rotation, not history rewriting, is the fix.
+- **Spotify banned `http://localhost` redirect URIs in April 2025.** Use the loopback literal `http://127.0.0.1:3000` instead; it must match the dashboard registration exactly. `react-scripts` already binds `0.0.0.0`, so no dev-server config change is needed.
+- `src/App.js`'s token exchange is broken in three ways at once (bare `axios` with a relative URL hitting the dev server rather than the backend, `response.json()` on an already-parsed axios response, and no `.catch()`). It is slated for deletion rather than repair — see the plan.
+- `generateRandomString` in `src/utils/utils.js` is built on `Math.random()`. Do not reuse it for a PKCE code verifier; that needs `crypto.getRandomValues()`.
+- The backend base URL in `src/api/posts.js` is hardcoded to `localhost:8080`. Under the current plan the frontend talks straight to Spotify and this file goes away.
