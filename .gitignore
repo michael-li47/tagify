@@ -23,3 +23,7 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .worktrees/
+
+# Design docs and plans — local only. They contain library statistics and
+# playlist names, and these repos are public.
+docs/
