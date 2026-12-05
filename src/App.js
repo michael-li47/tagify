@@ -1,16 +1,21 @@
 import './App.css';
 import Login from './pages/Login';
+import HomePage from './pages/HomePage';
+import { useSpotifyAuth } from './auth/useSpotifyAuth';
 
-// Layout shell only — no network code lives here.
-//
-// This file used to exchange the authorization code for a token on mount. That
-// effect was broken four ways at once (bare axios against a relative URL that
-// resolved to the dev server, response.json() on an already-parsed axios
-// response, no .catch(), and an empty dependency array reading `code`), so it
-// was deleted rather than repaired. The exchange belongs in CallbackPage
-// (FE #11), and route-based navigation replaces this direct render in FE #12.
+// The auth-aware home route. It holds no network code of its own: the token
+// exchange that used to live here was broken four ways at once and was deleted
+// in #13, and it now belongs to the auth context and CallbackPage.
 function App() {
-  return <Login />;
+  const { isAuthenticated, loading } = useSpotifyAuth();
+
+  // Without this gate a mid-session reload flashes the login screen before the
+  // restored token arrives.
+  if (loading) {
+    return <div>Loading…</div>;
+  }
+
+  return isAuthenticated ? <HomePage /> : <Login />;
 }
 
 export default App;

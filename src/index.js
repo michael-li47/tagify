@@ -1,18 +1,29 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import './index.css';
-import App from './App';
-import reportWebVitals from './reportWebVitals';
 import { createBrowserRouter, RouterProvider } from 'react-router-dom';
-import HomePage from './pages/HomePage';
-import Login from './pages/Login';
+import App from './App';
+import CallbackPage from './pages/CallbackPage';
 import NotFoundPage from './pages/NotFoundPage';
+import { SpotifyAuthProvider } from './auth/useSpotifyAuth';
+import reportWebVitals from './reportWebVitals';
+
+const router = createBrowserRouter([
+  { path: '/', element: <App /> },
+  { path: '/callback', element: <CallbackPage /> },
+  { path: '*', element: <NotFoundPage /> },
+]);
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 
+// The auth provider sits above the router, not inside a route: CallbackPage
+// needs the same context as the home route, and a provider mounted per route
+// would re-run the session restore on every navigation.
 root.render(
   <React.StrictMode>
-    <App/>
+    <SpotifyAuthProvider>
+      <RouterProvider router={router} />
+    </SpotifyAuthProvider>
   </React.StrictMode>
 );
 
