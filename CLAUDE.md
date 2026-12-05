@@ -4,10 +4,15 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Current plan — read this first
 
-Design docs and implementation plans live in `docs/superpowers/`, which is
-**gitignored**: they carry library statistics and playlist names, and these repos
-are public. They are local-only, so reference them by absolute path — a `git
-worktree` checkout will not contain them.
+Design docs and implementation plans live in `docs/`, which this repo
+**gitignores**: they carry library statistics and playlist names, and these repos
+are public. They are versioned separately in the private repo
+[michael-li47/tagify-docs](https://github.com/michael-li47/tagify-docs), whose
+working tree *is* `tagify/docs/` — a nested repository, which stays safe only
+while the `docs/` ignore rule below remains.
+
+Reference them by absolute path (`C:\Users\Michael\Projects\tagify\docs\...`): a
+`git worktree` checkout will not contain them.
 
 - `docs/superpowers/specs/2026-12-05-mood-tagging-mvp-design.md` — the approved
   design. Target architecture, the tag API contract, the physical schema, and
