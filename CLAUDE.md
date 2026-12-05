@@ -57,8 +57,8 @@ This is a Create React App project (react-scripts 5.0.1); there is no custom web
 Tagify is the frontend half of a Spotify playlist-tagging app. The backend lives in a sibling repo (`tagify_backend`), not in this repository.
 
 **Layout**: application code lives under `src/app/`; tests live under
-`src/__tests__/`, mirroring `src/app/`'s internal structure — `src/app/auth/pkce.js`
-is tested by `src/__tests__/auth/pkce.test.js`. Tests are not co-located with the
+`src/tests/`, mirroring `src/app/`'s internal structure — `src/app/auth/pkce.js`
+is tested by `src/tests/auth/pkce.test.js`. Tests are not co-located with the
 modules they cover. Put a new test at the mirrored path, not next to the source file.
 
 Two react-scripts 5.0.1 constraints shaped this and are worth knowing before
@@ -66,7 +66,7 @@ you try to improve it:
 
 - `src/index.js` and `src/setupTests.js` **cannot move**. `config/paths.js` hardcodes them as `resolveModule(resolveApp, 'src/index')` and `'src/setupTests'`, with no override short of ejecting. That is why they sit at the `src` root instead of inside `src/app/`.
 - jest's `roots` is pinned to `<rootDir>/src` and is **not** in CRA's list of overridable jest keys (`testMatch` is; `roots` is not). A top-level `tests/` directory therefore cannot be discovered at all. Revisit once #18 moves to Vitest, which has no such restriction.
-- CRA's `testMatch` includes `src/**/__tests__/**/*.{js,jsx,ts,tsx}`, so **every** file under `__tests__` is treated as a test suite. A shared fixture or helper module placed there fails the run with "Your test suite must contain at least one test". Keep helpers inside the test file that needs them, or outside `__tests__`.
+- Discovery depends on the **`*.test.js` suffix**, not on the directory name. CRA's `testMatch` is `src/**/__tests__/**/*.{js,jsx,ts,tsx}` plus `src/**/*.{spec,test}.{js,jsx,ts,tsx}`, and `src/tests/` is matched only by the second — so a file there runs as a suite only when named `*.test.js`. That is why the directory is `tests/` and not the conventional `__tests__/`: the first pattern treats *every* file in a `__tests__` directory as a suite, so a shared fixture module there would fail the run with "Your test suite must contain at least one test". Under `src/tests/`, helpers and fixtures are fine.
 
 **Auth flow**: Authorization Code + PKCE entirely in the browser. No client secret exists in frontend code, and the backend plays no part in authentication.
 
