@@ -147,6 +147,21 @@ describe('restoring a session on mount', () => {
     expect(sessionStorage.getItem('tagify.refresh_token')).toBeNull();
     expect(sessionStorage.getItem('tagify.expires_at')).toBeNull();
   });
+
+  // A refresh that never got an answer says nothing about the refresh token.
+  // Dropping it here would force a full re-login over a transient blip, so it
+  // survives - but the access token that sent us down this path is expired and
+  // must not be left for the Bearer interceptor to pick up.
+  it('keeps the refresh token when the refresh fails without a response', async () => {
+    storeSession({ token: 'old', refresh: 'r1', expiresAt: Date.now() - 1000 });
+    axios.post.mockRejectedValue(new Error('Network Error'));
+
+    await renderSettled();
+
+    expect(sessionStorage.getItem('tagify.refresh_token')).toBe('r1');
+    expect(sessionStorage.getItem('tagify.access_token')).toBeNull();
+    expect(sessionStorage.getItem('tagify.expires_at')).toBeNull();
+  });
 });
 
 describe('handleCallback', () => {

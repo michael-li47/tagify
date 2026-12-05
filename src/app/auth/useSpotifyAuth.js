@@ -86,6 +86,17 @@ function clearTokenKeys() {
   TOKEN_KEYS.forEach((key) => sessionStorage.removeItem(key));
 }
 
+// The access token and its expiry, without the refresh token. Used when a
+// refresh fails for a reason that says nothing about whether the refresh token
+// is still good - a network error, say. The access token that got us here is
+// known-expired either way, so it must not stay for the Bearer interceptor to
+// find; the refresh token is the only route back, so it is kept.
+function clearStaleAccessToken() {
+  [KEY_ACCESS_TOKEN, KEY_EXPIRES_AT].forEach((key) =>
+    sessionStorage.removeItem(key)
+  );
+}
+
 // Single-flight. React StrictMode runs mount effects twice in development, so
 // two restores race on the same refresh token - and Spotify rotates refresh
 // tokens, so whichever request lost would send an already-consumed one and come
@@ -150,10 +161,22 @@ export function SpotifyAuthProvider({ children }) {
           clearTokenKeys();
         }
       } catch (err) {
-        // A failed refresh means the stored tokens are dead too. Clear them for
-        // the same reason as above, and regardless of `cancelled`: storage is
-        // global, not component state.
-        clearTokenKeys();
+        // Clear regardless of `cancelled`: storage is global, not component
+        // state. How much to clear depends on who refused.
+        //
+        // `err.response` present means Spotify answered and rejected the
+        // refresh token - the session is genuinely dead, so all three keys go,
+        // for the same reason as the dead-session branch above.
+        //
+        // No `err.response` means the request never got an answer (offline,
+        // DNS, CORS). The refresh token may well still be valid, and wiping it
+        // would force a full re-login over a blip, so only the known-expired
+        // access token and its expiry go. The next mount retries the refresh.
+        if (err && err.response) {
+          clearTokenKeys();
+        } else {
+          clearStaleAccessToken();
+        }
         if (!cancelled) {
           setToken(null);
           setError(errorMessage(err));
