@@ -14,17 +14,20 @@ while the `docs/` ignore rule below remains.
 Reference them by absolute path (`C:\Users\Michael\Projects\tagify\docs\...`): a
 `git worktree` checkout will not contain them.
 
-- `docs/superpowers/specs/2026-12-05-mood-tagging-mvp-design.md` — the approved
-  design. Target architecture, the tag API contract, the physical schema, and
-  the Spotify constraints that were measured rather than assumed.
-- `docs/superpowers/plans/2026-12-05-mood-tagging-mvp.md` — 15 implementation
-  tasks derived from it.
-- `docs/superpowers/specs/revival-plan.md` — the original phased revival plan.
-  **Phases 4–6 are superseded** by the design doc above.
+**Start at `docs/README.md`.** It is the map, and it is short. The rest is split
+small on purpose so you load what your task needs and nothing else:
 
-Check them before proposing an approach — several obvious-looking changes are
-deliberately deferred or already ruled out, and several Spotify endpoints that
-look available are dead for this app.
+| | |
+|---|---|
+| `docs/decisions/` | One file per decision, 36–57 lines. Read the one you are questioning |
+| `docs/reference/` | Looked up, not read: Spotify constraints, measurements, API contract, schema, UI |
+| `docs/plan/README.md` | Task-to-issue map, plus the constraints every task shares |
+| `docs/archive/` | The original monolithic design and plan. Provenance only — **do not load these to do work** |
+
+Check the relevant ones before proposing an approach. Several obvious-looking
+changes are deliberately deferred or already ruled out, and several Spotify
+endpoints that look available are dead for this app — `audio-features` returns
+403 and `preview_url` is null, both verified.
 
 **The work is already broken down into tickets.** Issues across the two repos —
 [tagify](https://github.com/michael-li47/tagify/issues) and
