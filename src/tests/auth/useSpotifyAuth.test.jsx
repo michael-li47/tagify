@@ -3,18 +3,7 @@ import axios from 'axios';
 import { renderHook, waitFor, act } from '@testing-library/react';
 import { SpotifyAuthProvider, useSpotifyAuth } from '../../app/auth/useSpotifyAuth';
 
-jest.mock('axios');
-
-// The jsdom bundled with jest 27 (pinned by react-scripts 5.0.1) provides
-// neither crypto.getRandomValues nor crypto.subtle. Expose Node's WebCrypto.
-//
-// Temporary. The Vite/Vitest migration removes the need for it — see FE #18.
-const { webcrypto } = require('crypto');
-
-Object.defineProperty(global, 'crypto', {
-  value: webcrypto,
-  configurable: true,
-});
+vi.mock('axios');
 
 const wrapper = ({ children }) => (
   <SpotifyAuthProvider>{children}</SpotifyAuthProvider>
@@ -34,7 +23,7 @@ let assign;
 beforeEach(() => {
   sessionStorage.clear();
   axios.post.mockReset();
-  assign = jest.fn();
+  assign = vi.fn();
   // jsdom will not let window.location be assigned to; replace it wholesale.
   delete window.location;
   window.location = { assign };

@@ -1,6 +1,6 @@
 // constants/SpotifyConstants.js
 
-export const CLIENT_ID = process.env.REACT_APP_SPOTIFY_CLIENT_ID;
+export const CLIENT_ID = import.meta.env.VITE_SPOTIFY_CLIENT_ID;
 
 // Spotify banned http://localhost redirect URIs in April 2025. The loopback
 // literal is required, and must match the dashboard registration exactly.

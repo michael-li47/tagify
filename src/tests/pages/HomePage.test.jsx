@@ -3,7 +3,7 @@ import { render, screen } from '@testing-library/react';
 import HomePage from '../../app/pages/HomePage';
 import spotify from '../../app/api/spotify';
 
-jest.mock('../../app/api/spotify');
+vi.mock('../../app/api/spotify');
 
 const profile = { id: 'user1', display_name: 'Ada Lovelace' };
 
