@@ -63,10 +63,6 @@ modules they cover. Put a new test at the mirrored path, not next to the source 
 
 Test discovery is `src/**/*.test.{js,jsx}`, set explicitly in `vite.config.mjs` so a stray checkout under `.worktrees/` is not picked up. Helpers and fixtures are fine anywhere under `src/tests/`. The old CRA limits no longer apply: `src/index.jsx` and `src/setupTests.js` are free to move, and a top-level `tests/` is possible. Neither has been done, deliberately; each would be its own ticket.
 
-- `src/index.js` and `src/setupTests.js` **cannot move**. `config/paths.js` hardcodes them as `resolveModule(resolveApp, 'src/index')` and `'src/setupTests'`, with no override short of ejecting. That is why they sit at the `src` root instead of inside `src/app/`.
-- jest's `roots` is pinned to `<rootDir>/src` and is **not** in CRA's list of overridable jest keys (`testMatch` is; `roots` is not). A top-level `tests/` directory therefore cannot be discovered at all. Revisit once #18 moves to Vitest, which has no such restriction.
-- Discovery depends on the **`*.test.js` suffix**, not on the directory name. CRA's `testMatch` is `src/**/__tests__/**/*.{js,jsx,ts,tsx}` plus `src/**/*.{spec,test}.{js,jsx,ts,tsx}`, and `src/tests/` is matched only by the second — so a file there runs as a suite only when named `*.test.js`. That is why the directory is `tests/` and not the conventional `__tests__/`: the first pattern treats *every* file in a `__tests__` directory as a suite, so a shared fixture module there would fail the run with "Your test suite must contain at least one test". Under `src/tests/`, helpers and fixtures are fine.
-
 **Auth flow**: Authorization Code + PKCE entirely in the browser. No client secret exists in frontend code, and the backend plays no part in authentication.
 
 - `src/app/auth/pkce.js` — code verifier from `crypto.getRandomValues()` (rejection-sampled, since 256 % 66 would bias a plain modulo) and the S256 challenge.
