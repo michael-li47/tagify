@@ -33,9 +33,9 @@ describe('attachBearer', () => {
   });
 });
 
-// jest 27 has no advanceTimersByTimeAsync: advance, then let microtasks settle.
+// Advance the fake clock, then let microtasks settle.
 async function advance(ms) {
-  jest.advanceTimersByTime(ms);
+  vi.advanceTimersByTime(ms);
   for (let i = 0; i < 5; i += 1) await Promise.resolve();
 }
 
@@ -44,12 +44,12 @@ describe('createRetryOn429', () => {
   let handler;
 
   beforeEach(() => {
-    jest.useFakeTimers();
-    retry = jest.fn().mockResolvedValue('retried');
+    vi.useFakeTimers();
+    retry = vi.fn().mockResolvedValue('retried');
     handler = createRetryOn429(retry);
   });
 
-  afterEach(() => jest.useRealTimers());
+  afterEach(() => vi.useRealTimers());
 
   it('waits Retry-After seconds then re-issues the request once', async () => {
     const err = error429('2');

@@ -6,4 +6,11 @@ import react from '@vitejs/plugin-react';
 export default defineConfig({
   plugins: [react()],
   server: { host: '127.0.0.1', port: 3000, strictPort: true },
+  test: {
+    environment: 'jsdom',
+    globals: true,
+    setupFiles: ['./src/setupTests.js'],
+    // Stay out of .worktrees/, which holds other branches' checkouts.
+    include: ['src/**/*.test.{js,jsx}'],
+  },
 });

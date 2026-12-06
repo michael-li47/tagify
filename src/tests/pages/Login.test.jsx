@@ -2,13 +2,13 @@ import { render, screen, fireEvent } from '@testing-library/react';
 import Login from '../../app/pages/Login';
 import { useSpotifyAuth } from '../../app/auth/useSpotifyAuth';
 
-jest.mock('../../app/auth/useSpotifyAuth');
+vi.mock('../../app/auth/useSpotifyAuth');
 
 describe('Login', () => {
   let login;
 
   beforeEach(() => {
-    login = jest.fn();
+    login = vi.fn();
     useSpotifyAuth.mockReturnValue({ login, error: null });
   });
 

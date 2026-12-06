@@ -4,11 +4,11 @@ import { MemoryRouter } from 'react-router-dom';
 import CallbackPage from '../../app/pages/CallbackPage';
 import { useSpotifyAuth } from '../../app/auth/useSpotifyAuth';
 
-jest.mock('../../app/auth/useSpotifyAuth');
+vi.mock('../../app/auth/useSpotifyAuth');
 
-const mockNavigate = jest.fn();
-jest.mock('react-router-dom', () => ({
-  ...jest.requireActual('react-router-dom'),
+const mockNavigate = vi.hoisted(() => vi.fn());
+vi.mock('react-router-dom', async (importOriginal) => ({
+  ...(await importOriginal()),
   useNavigate: () => mockNavigate,
 }));
 
@@ -26,7 +26,7 @@ function setup(search, { strict = false, error = null } = {}) {
 
 beforeEach(() => {
   mockNavigate.mockClear();
-  handleCallback = jest.fn().mockResolvedValue(true);
+  handleCallback = vi.fn().mockResolvedValue(true);
 });
 
 test('successful exchange passes code and state, then navigates home with replace', async () => {

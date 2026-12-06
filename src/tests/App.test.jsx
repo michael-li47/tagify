@@ -2,14 +2,14 @@ import { render, screen } from '@testing-library/react';
 import App from '../app/App';
 import { useSpotifyAuth } from '../app/auth/useSpotifyAuth';
 
-jest.mock('../app/auth/useSpotifyAuth');
+vi.mock('../app/auth/useSpotifyAuth');
 
 // The children are stubbed on purpose. App owns exactly one decision - which
 // page the home route shows - and that is what these assert. Rendering the real
 // pages would couple this file to their markup and break it again the moment
 // #16 fills HomePage in.
-jest.mock('../app/pages/Login', () => () => <div>login page</div>);
-jest.mock('../app/pages/HomePage', () => () => <div>home page</div>);
+vi.mock('../app/pages/Login', () => ({ default: () => <div>login page</div> }));
+vi.mock('../app/pages/HomePage', () => ({ default: () => <div>home page</div> }));
 
 function setup(auth) {
   useSpotifyAuth.mockReturnValue(auth);
